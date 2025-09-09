@@ -6,6 +6,7 @@ https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
 version="3.0">
 <persistence-unit name="dataSource">
 <class>nt.thuy.entity.Category</class>
+<class>nt.thuy.entity.User</class>
 	<properties>
 		<property name="jakarta.persistence.jdbc.url"
 		value="jdbc:sqlserver://localhost:1433;databaseName=LTWeb2025;encrypt=true; trustServerCertificate=true" />

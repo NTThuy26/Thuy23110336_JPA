@@ -85,5 +85,18 @@ public class CategoryDaoImpl implements CategoryDao {
 	        enma.close();
 	    }
 	}
+	
+	@Override
+	public List<Category> findByUserId(int userId) {
+	    EntityManager em = JPAConfig.getEntityManager();
+	    try {
+	        String jpql = "SELECT c FROM Category c JOIN FETCH c.user WHERE c.user.id = :uid";
+	        return em.createQuery(jpql, Category.class)
+	                 .setParameter("uid", userId)
+	                 .getResultList();
+	    } finally {
+	        em.close();
+	    }
+	}
 
 }

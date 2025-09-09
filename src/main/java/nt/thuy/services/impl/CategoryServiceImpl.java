@@ -36,5 +36,10 @@ public class CategoryServiceImpl implements CategoryService{
 	public Category findById(int id) {
 		return cateDao.findById(id);
 	}
+	
+	@Override
+	public List<Category> findByUserId(int id) {
+	    return cateDao.findByUserId(id);
+	}
 
 }

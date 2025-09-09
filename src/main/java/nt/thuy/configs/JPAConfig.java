@@ -7,8 +7,15 @@ import jakarta.persistence.PersistenceContext;
 
 @PersistenceContext
 public class JPAConfig {
+//	public static EntityManager getEntityManager() {
+//		 EntityManagerFactory factory = Persistence.createEntityManagerFactory("dataSource");
+//		 return factory.createEntityManager();
+//		 }
 	public static EntityManager getEntityManager() {
-		 EntityManagerFactory factory = Persistence.createEntityManagerFactory("dataSource");
-		 return factory.createEntityManager();
-		 }
+        EntityManagerFactory factory = StartupListener.getEmf();
+        if (factory == null) {
+            throw new IllegalStateException("EntityManagerFactory is not initialized yet!");
+        }
+        return factory.createEntityManager();
+    }
 }

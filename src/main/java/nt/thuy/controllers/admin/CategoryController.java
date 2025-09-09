@@ -16,6 +16,8 @@ import nt.thuy.services.impl.CategoryServiceImpl;
 @WebServlet(urlPatterns= {"/admin/categories", "/admin/category/add", "/admin/category/edit", "/admin/category/delete"})
 public class CategoryController extends HttpServlet{
 	CategoryService cateService = new CategoryServiceImpl();
+	//= @Inject
+	//private CategoryService cateService; --> them thu vien weild-...-core vaf them file beans
 	private static final long serialVersionUID = 1L;
 	
 	@Override
