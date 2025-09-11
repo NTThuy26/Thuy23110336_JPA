@@ -34,7 +34,7 @@ public class LoginController extends HttpServlet {
             session.setAttribute("user", u);
 
             if (u.getRoleid() == 1) {
-                resp.sendRedirect(req.getContextPath() + "/user/home");
+                resp.sendRedirect(req.getContextPath() + "/user/profile");
             } else if (u.getRoleid() == 2) {
                 resp.sendRedirect(req.getContextPath() + "/manager/home");
             } else {

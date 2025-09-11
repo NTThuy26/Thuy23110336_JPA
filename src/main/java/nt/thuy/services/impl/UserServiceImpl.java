@@ -5,15 +5,21 @@ import nt.thuy.dao.impl.UserDaoImpl;
 import nt.thuy.entity.User;
 import nt.thuy.services.UserService;
 
-public class UserServiceImpl implements UserService{
-	UserDao userDao = new UserDaoImpl();
+public class UserServiceImpl implements UserService {
+    private UserDao userDao = new UserDaoImpl();
 
     @Override
+    public User findById(Long id) {
+        return userDao.findById(id);
+    }
+
+    @Override
+    public void update(User user) {
+        userDao.update(user);
+    }
+    
+    @Override
     public User login(String username, String password) {
-        User u = userDao.findByUsername(username);
-        if (u != null && u.getPassword().equals(password)) {
-            return u;
-        }
-        return null;
+        return userDao.login(username, password);
     }
 }
